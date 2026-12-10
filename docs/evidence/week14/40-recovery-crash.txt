@@ -1,0 +1,10 @@
+== SEBELUM
+13:34:17
+active
+== SETELAH KILL
+13:34:17
+activating
+== 6 DETIK KEMUDIAN
+13:34:23
+active
+{"db":"connected","service":"equipment-api","status":"ok"}

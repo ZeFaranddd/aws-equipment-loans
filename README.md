@@ -1,68 +1,50 @@
-# Equipment Loans on AWS
+# Equipment Loans API on AWS
 
-Project individu Cloud Computing (AWS), Week 12: Design & AWS Setup.
+REST API peminjaman peralatan (Equipment Loans) yang berjalan di AWS: aplikasi Flask + Gunicorn di EC2 dengan database RDS MySQL (Track A). Proyek individu Cloud Computing (AWS) oleh **Farand Hafiz (24/540618/TK/60027)**: Week 12 (desain dan setup awal) dan Week 14 (deployment, pengujian, dan recovery).
 
-## Use case
+- **Video demo & folder bukti:** https://drive.google.com/drive/folders/1jO_451BX5jjkh6t7Nphq4-WfNGNe1UDi?usp=sharing
+- **Bukti pengujian:** [docs/TESTING.md](docs/TESTING.md) dan folder [docs/evidence/week14](docs/evidence/week14)
+- **Rencana dan langkah deployment:** [deploy/DEPLOYMENT.md](deploy/DEPLOYMENT.md)
 
-Sistem peminjaman peralatan (Equipment Loans): mencatat peralatan dan status peminjamannya.
-
-## Track
-
-**Track A: Cloud VM (EC2 + RDS MySQL)**, dijalankan di AWS Academy Cloud Foundations Sandbox (region us-east-1).
-
-Catatan perubahan track: awalnya Track C (Serverless), lalu Track B (Containers). Keduanya dilepas karena layanan yang dibutuhkan (DynamoDB, API Gateway, ECR) tidak ada di daftar layanan Sandbox, sedangkan EC2 dan RDS MySQL tersedia.
-
-## Arsitektur
+## Arsitektur (As-Built)
 
 ![Architecture](docs/architecture.png)
 
-File sumber diagram: `docs/architecture.drawio`. Design brief: `docs/design-brief.pdf`.
+Alur request:
 
-| Komponen | Spesifikasi | Fungsi |
-| -------- | ----------- | ------ |
-| EC2 `equipment-api-vm` | t3.micro, Amazon Linux 2023, EBS gp2 8 GB | Menjalankan API Flask + gunicorn (port 8000) sebagai service systemd |
-| RDS `equipment-db` | MySQL 8.4, db.t3.micro, gp2 20 GB, Single-AZ, tidak publik | Menyimpan tabel `equipment` |
-| Security Group `web-sg` | SSH 22 (IP saya), TCP 8000 (uji) | Melindungi EC2 |
-| Security Group `db-sg` | MySQL 3306 hanya dari `web-sg` | Melindungi RDS |
-| IAM `LabInstanceProfile` | berisi LabRole | Akses Session Manager; tanpa access key di kode |
+1. Client (PowerShell, curl, atau browser) mengirim HTTP request ke Public IP EC2 pada port 8000.
+2. Service `equipment-api` (Gunicorn + Flask + PyMySQL, dijalankan oleh `systemd`) memproses request dan mengakses RDS MySQL pada port 3306 lewat jaringan privat VPC.
+3. Respons JSON dikembalikan ke client.
 
-## Entitas
+Alasan pemilihan layanan dan *trade-offs*:
 
-`Equipment`: `id` (UUID), `name`, `category`, `status` (`available` / `borrowed`), `borrower`, `created_at`.
+- **Amazon EC2 (`t3.micro`):** memberi kontrol penuh atas proses Gunicorn dan `systemd`, bebas masalah *cold start* untuk API yang aktif terus-menerus, serta kompatibel dengan batasan AWS Academy Sandbox (layanan serverless/container seperti Lambda, DynamoDB, dan ECR tidak diizinkan di lingkungan lab). *Trade-off*-nya memerlukan konfigurasi OS dan *service* secara manual.
+- **Amazon RDS MySQL (`db.t3.micro`):** database terkelola yang memisahkan *state* data dari server aplikasi sehingga data tetap aman bila EC2 di-reboot atau diganti, sekaligus menyediakan *automated backup*. *Trade-off*-nya menggunakan konfigurasi Single-AZ untuk efisiensi biaya tahap pengembangan sehingga belum memiliki *failover* otomatis lintas zona.
+- **Security Group berlapis:** `db-sg` hanya menerima trafik port 3306 yang berasal dari `web-sg`, dan RDS dikonfigurasi *Publicly accessible: No* sehingga tidak dapat dijangkau langsung dari internet.
+- **`systemd` (`Restart=always`):** memastikan aplikasi pulih otomatis dalam hitungan detik apabila proses pekerja mengalami *crash* atau dihentikan paksa.
 
-## Endpoint
+## Layanan AWS yang Digunakan
 
-| Method | Path            | Deskripsi             |
-| ------ | --------------- | --------------------- |
-| POST   | /equipment      | Create                |
-| GET    | /equipment/{id} | Read                  |
-| PUT    | /equipment/{id} | Update                |
-| DELETE | /equipment/{id} | Delete                |
-| GET    | /equipment      | List (tambahan)       |
-| GET    | /health         | Cek API dan koneksi DB (tambahan) |
+| Layanan | Konfigurasi | Fungsi |
+|---|---|---|
+| Amazon EC2 | `t3.micro`, Amazon Linux 2023 | Menjalankan API Flask + Gunicorn |
+| Amazon RDS | MySQL 8.4, `db.t3.micro`, Single-AZ, Public access: No | Penyimpanan data relasional (`equipmentdb`) |
+| VPC default + Security Group | `web-sg` (SSH 22 dari IP pemilik, TCP 8000), `db-sg` (MySQL 3306 dari `web-sg`) | Isolasi jaringan dan kontrol akses |
 
-## Konfigurasi
+## Endpoint API
 
-Aplikasi membaca `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` dari environment variable (contoh: `src/.env.example`). Kredensial tidak pernah masuk Git.
+| Method | Path | Deskripsi | Respons sukses |
+|---|---|---|---|
+| GET | `/health` | Status service dan koneksi database | 200 |
+| POST | `/equipment` | Tambah peralatan (`name` wajib) | 201 |
+| GET | `/equipment` | Daftar seluruh peralatan | 200 |
+| GET | `/equipment/{id}` | Detail peralatan berdasarkan ID | 200 (404 bila tidak ada) |
+| PUT | `/equipment/{id}` | Ubah data atau status peminjaman peralatan | 200 |
+| DELETE | `/equipment/{id}` | Hapus data peralatan | 200 |
 
-## Cara deploy ke AWS
-
-Lihat [deploy/DEPLOYMENT.md](deploy/DEPLOYMENT.md). Ringkasnya: buat `web-sg` dan `db-sg`, RDS MySQL, EC2, lalu di EC2 (setelah `git clone` ke `/opt/equipment-api`) jalankan:
+Contoh penggunaan:
 
 ```bash
-DB_HOST=<endpoint-rds> DB_PASSWORD='<password>' bash deploy/ec2-setup.sh
-bash scripts/test-crud.sh
-```
-
-Sandbox menghapus semua resource di akhir sesi, jadi deployment harus bisa diulang dari awal lewat dokumen dan skrip ini.
-
-## Struktur repo
-
-```
-README.md
-src/                   # app.py, requirements.txt, schema.sql, .env.example
-deploy/                # DEPLOYMENT.md, ec2-setup.sh, equipment-api.service
-scripts/test-crud.sh   # uji health + CRUD
-docs/                  # architecture.drawio/.png, design-brief.pdf
-docs/evidence/         # screenshot dan output uji AWS
-```
+curl -X POST http://<IP-EC2>:8000/equipment \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Proyektor Epson","category":"Elektronik"}'

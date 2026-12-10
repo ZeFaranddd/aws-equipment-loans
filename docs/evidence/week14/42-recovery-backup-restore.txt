@@ -1,0 +1,11 @@
+== JUMLAH DATA AWAL
+total
+1
+== BACKUP
+-rw-r--r--. 1 ec2-user ec2-user 2316 Dec 10 13:43 /home/ec2-user/backup-equipment.sql
+== SIMULASI DATA HILANG
+total
+0
+== RESTORE
+total
+1

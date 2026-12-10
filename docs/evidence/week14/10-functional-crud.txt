@@ -1,0 +1,21 @@
+== GET /health
+{"db":"connected","service":"equipment-api","status":"ok"}
+  [HTTP 200]
+== CREATE  POST /equipment
+{"borrower":"","category":"Elektronik","created_at":"2026-12-10T13:17:43+00:00","id":"a12994d0-9507-4f6e-8ee8-84c9c987fc0d","name":"Proyektor Epson","status":"available"}
+  [HTTP 201]
+== READ    GET /equipment/a12994d0-9507-4f6e-8ee8-84c9c987fc0d
+{"borrower":"","category":"Elektronik","created_at":"2026-12-10T13:17:43+00:00","id":"a12994d0-9507-4f6e-8ee8-84c9c987fc0d","name":"Proyektor Epson","status":"available"}
+  [HTTP 200]
+== UPDATE  PUT /equipment/a12994d0-9507-4f6e-8ee8-84c9c987fc0d
+{"borrower":"Farand","category":"Elektronik","created_at":"2026-12-10T13:17:43+00:00","id":"a12994d0-9507-4f6e-8ee8-84c9c987fc0d","name":"Proyektor Epson","status":"borrowed"}
+  [HTTP 200]
+== LIST    GET /equipment
+[{"borrower":"Farand","category":"Elektronik","created_at":"2026-12-10T13:17:43+00:00","id":"a12994d0-9507-4f6e-8ee8-84c9c987fc0d","name":"Proyektor Epson","status":"borrowed"}]
+  [HTTP 200]
+== DELETE  DELETE /equipment/a12994d0-9507-4f6e-8ee8-84c9c987fc0d
+{"deleted":"a12994d0-9507-4f6e-8ee8-84c9c987fc0d"}
+  [HTTP 200]
+== READ setelah DELETE (harus 404)
+{"error":"not found"}
+  [HTTP 404]

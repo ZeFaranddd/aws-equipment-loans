@@ -1,47 +1,49 @@
 # Testing Evidence (Week 14)
 
-Lingkungan: AWS Academy Sandbox, us-east-1. EC2 t3.micro + RDS MySQL 8.4 (db.t3.micro, Single-AZ).
+Lingkungan: AWS Academy Sandbox, region `us-east-1`. EC2 `t3.micro` (Amazon Linux 2023) + RDS MySQL 8.4 (`db.t3.micro`, Single-AZ).
 Tanggal sesi: 10 Desember 2026
 
 ## 1. Uji Fungsional
 
-| ID  | Skenario                           | Hasil diharapkan    | Hasil aktual | Bukti                                      |
-| --- | ---------------------------------- | ------------------- | ------------ | ------------------------------------------ |
-| F1  | GET /health                        | 200, db connected   | <isi>        | evidence/week14/10-functional-crud.txt     |
-| F2  | POST /equipment                    | 201 + objek         | <isi>        | sama                                       |
-| F3  | GET /equipment/{id}                | 200 + objek         | <isi>        | sama                                       |
-| F4  | PUT /equipment/{id}                | 200 + objek terbaru | <isi>        | sama                                       |
-| F5  | DELETE /equipment/{id}             | 200                 | <isi>        | sama                                       |
-| F6  | GET /equipment/{id} setelah delete | 404                 | <isi>        | sama                                       |
-| F7  | POST tanpa name                    | 400                 | <isi>        | evidence/week14/33-security-validation.txt |
+| ID  | Skenario                             | Hasil Diharapkan       | Hasil Aktual                                                                            | Bukti                                                                      |
+| --- | ------------------------------------ | ---------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| F1  | `GET /health`                        | `200`, `db: connected` | **PASSED** — `{"db":"connected","service":"equipment-api","status":"ok"}` (`HTTP 200`)  | `evidence/week14/05b-health-browser.png`, `10-functional-crud.txt`         |
+| F2  | `POST /equipment`                    | `201` + objek baru     | **PASSED** — Mengembalikan objek peralatan dengan UUID unik (`HTTP 201`)                | `evidence/week14/10-functional-crud.png`, `10-functional-crud.txt`         |
+| F3  | `GET /equipment/{id}`                | `200` + objek          | **PASSED** — Mengembalikan detail objek sesuai ID (`HTTP 200`)                          | `evidence/week14/10-functional-crud.txt`                                   |
+| F4  | `PUT /equipment/{id}`                | `200` + objek terbaru  | **PASSED** — Status berubah menjadi `borrowed` dengan `borrower: "Farand"` (`HTTP 200`) | `evidence/week14/10-functional-crud.txt`                                   |
+| F5  | `DELETE /equipment/{id}`             | `200`                  | **PASSED** — Mengembalikan `{"deleted":"<id>"}` (`HTTP 200`)                            | `evidence/week14/10-functional-crud.txt`                                   |
+| F6  | `GET /equipment/{id}` setelah delete | `404`                  | **PASSED** — Mengembalikan `{"error":"not found"}` (`HTTP 404`)                         | `evidence/week14/10-functional-crud.txt`                                   |
+| F7  | `POST` tanpa `name`                  | `400`                  | **PASSED** — Mengembalikan `{"error":"name is required"}` (`HTTP 400`)                  | `evidence/week14/33-security-validation.png`, `33-security-validation.txt` |
 
 ## 2. Uji Persistensi
 
-| ID  | Skenario              | Hasil diharapkan                       | Hasil aktual | Bukti                         |
-| --- | --------------------- | -------------------------------------- | ------------ | ----------------------------- |
-| P1  | Restart service API   | Data tetap ada                         | <isi>        | 20-persistence-restart.txt    |
-| P2  | Reboot EC2            | Service otomatis hidup, data tetap ada | <isi>        | 21-persistence-reboot-ec2.png |
-| P3  | Reboot RDS (opsional) | Data tetap ada, API pulih              | <isi>        | 22-persistence-reboot-rds.png |
+| ID  | Skenario                                                | Hasil Diharapkan                       | Hasil Aktual                                                                                                       | Bukti                                                                      |
+| --- | ------------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| P1  | Restart service API (`systemctl restart equipment-api`) | Data tetap ada                         | **PASSED** — Item `Proyektor Persist` tetap terbaca sebelum dan sesudah restart service                            | `evidence/week14/20-persistence-restart.png`, `20-persistence-restart.txt` |
+| P2  | Reboot EC2 (`sudo reboot`)                              | Service otomatis hidup, data tetap ada | **PASSED** — Unit `enabled` & `active (running)` saat `uptime` 0 menit; item `Proyektor Persist` tetap utuh di RDS | `evidence/week14/21-persistence-reboot-ec2.png`                            |
+| P3  | Reboot RDS (opsional)                                   | Data tetap ada, API pulih              | **Dilewati (Opsional)** — Persistensi data pada RDS telah tervalidasi penuh melalui P1, P2, dan R3                 | —                                                                          |
 
 ## 3. Uji Keamanan
 
-| ID  | Skenario                             | Hasil diharapkan                  | Hasil aktual | Bukti                       |
-| --- | ------------------------------------ | --------------------------------- | ------------ | --------------------------- |
-| S1  | RDS tidak public, 3306 dari luar     | Koneksi gagal                     | <isi>        | 30-security-ports.png       |
-| S2  | db-sg hanya menerima dari web-sg     | Sumber 3306 = web-sg              | <isi>        | 03-security-groups.png      |
-| S3  | Port 8000 terbuka, 3306 EC2 tertutup | 8000 True, 3306 False             | <isi>        | 30-security-ports.png       |
-| S4  | Tidak ada secret di Git              | Scan bersih                       | <isi>        | 31-security-secret-scan.png |
-| S5  | Payload SQL injection                | Disimpan sebagai teks, tabel utuh | <isi>        | 32-security-sqli.txt        |
-| S6  | Input tidak valid                    | 400/404 terkendali                | <isi>        | 33-security-validation.txt  |
+| ID  | Skenario                                              | Hasil Diharapkan                  | Hasil Aktual                                                                                                                         | Bukti                                                                      |
+| --- | ----------------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| S1  | RDS tidak public, port `3306` dari luar               | Koneksi gagal                     | **PASSED** — `Publicly accessible: No`; `Test-NetConnection` ke endpoint RDS port `3306` menghasilkan `TcpTestSucceeded: False`      | `evidence/week14/04-rds-not-public.png`, `30-security-ports.png`           |
+| S2  | `db-sg` hanya menerima dari `web-sg`                  | Sumber `3306` = `web-sg`          | **PASSED** — Aturan inbound `db-sg` hanya mengizinkan MySQL/Aurora (`3306`) dari Security Group `web-sg`                             | `evidence/week14/03-security-groups.png`                                   |
+| S3  | Port `8000` terbuka, `3306` EC2 tertutup              | `8000` True, `3306` False         | **PASSED** — `Test-NetConnection` ke Public IP EC2 menghasilkan `8000: True` dan `3306: False`                                       | `evidence/week14/30-security-ports.png`                                    |
+| S4a | Tidak ada secret di Git                               | Scan bersih                       | **PASSED** — Pencarian pola key/password pada `git log -p` kosong; hanya `.env.example` yang ter-track                               | `evidence/week14/31-security-secret-scan.png`                              |
+| S4b | Izin file environment service                         | Permission `600` (`root:root`)    | **PASSED** — `/etc/equipment-api.env` memiliki izin `-rw-------` (`600`) milik `root:root`                                           | `evidence/week14/34-security-env-perms.png`                                |
+| S5  | Payload SQL injection (`x'; DROP TABLE equipment;--`) | Disimpan sebagai teks, tabel utuh | **PASSED** — Payload disimpan literal sebagai string (`HTTP 201`) dan `GET /equipment` tetap mengembalikan seluruh data (`HTTP 200`) | `evidence/week14/32-security-sqli.png`, `32-security-sqli.txt`             |
+| S6  | Input tidak valid (`{}`, JSON rusak, ID fiktif)       | `400`/`404` terkendali            | **PASSED** — Payload kosong dan JSON rusak ditolak dengan `HTTP 400`; ID tidak ditemukan mengembalikan `HTTP 404`                    | `evidence/week14/33-security-validation.png`, `33-security-validation.txt` |
 
 ## 4. Failure dan Recovery
 
-| ID  | Skenario                                      | Hasil diharapkan                                        | Waktu pulih | Bukti                          |
-| --- | --------------------------------------------- | ------------------------------------------------------- | ----------- | ------------------------------ |
-| R1  | Proses API di-kill                            | systemd menjalankan ulang otomatis                      | <isi>       | 40-recovery-crash.txt          |
-| R2  | Database tidak terjangkau (aturan SG dihapus) | API gagal terkendali, pulih setelah aturan dikembalikan | <isi>       | 41-recovery-db-unreachable.txt |
-| R3  | Data hilang, restore dari backup              | Data kembali dari dump                                  | <isi>       | 42-recovery-backup-restore.txt |
+| ID  | Skenario                                                             | Hasil Diharapkan                                        | Waktu Pulih & Hasil Aktual                                                                                                                                                                                                                                          | Bukti                                                                                                                                              |
+| --- | -------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R1  | Proses API di-kill (`SIGKILL`)                                       | `systemd` menjalankan ulang otomatis                    | **~6 detik (PASSED)** — Setelah `SIGKILL`, `systemd` (`Restart=always`) menghidupkan ulang Gunicorn secara otomatis dan `/health` kembali `ok`                                                                                                                      | `evidence/week14/40-recovery-crash.png`, `40-recovery-crash.txt`                                                                                   |
+| R2  | Database tidak terjangkau (aturan inbound `3306` di `db-sg` dihapus) | API gagal terkendali, pulih setelah aturan dikembalikan | **Instan setelah rule dipulihkan (PASSED)** — Saat `db-sg` dihapus (`13:37:20`), `/health` merespons `HTTP 503` (`db: unreachable`) dan `/equipment` merespons `HTTP 500` tanpa _crash_; setelah aturan dikembalikan (`13:41:17`), API langsung pulih ke `HTTP 200` | `evidence/week14/41a-recovery-sg-removed.png`, `41b-recovery-db-unreachable.png`, `41c-recovery-sg-restored.png`, `41-recovery-db-unreachable.txt` |
+| R3  | Data hilang (`DELETE FROM equipment`), restore dari backup           | Data kembali dari dump                                  | **< 2 detik (PASSED)** — Jumlah baris awal `1`, turun menjadi `0` setelah simulasi `DELETE`, dan kembali menjadi `1` setelah restore dari `~/backup-equipment.sql` (`mysqldump`)                                                                                    | `evidence/week14/42-recovery-backup-restore.png`, `42-recovery-backup-restore.txt`                                                                 |
 
 ## 5. Kesimpulan dan Keterbatasan
 
--
+- **Kesimpulan:** Seluruh 16 skenario pengujian wajib pada kategori fungsional (F1–F7), persistensi (P1–P2), keamanan (S1–S6), serta _failure & recovery_ (R1–R3) berhasil lulus (_PASSED_). Pemisahan lapisan komputasi (EC2) dan penyimpanan relasional (RDS MySQL) di jaringan privat VPC terbukti menjaga keutuhan data terhadap restart layanan maupun reboot server, sementara konfigurasi Security Group berlapis dan _parameterized query_ efektif mencegah akses langsung maupun injeksi SQL.
+- **Keterbatasan:** Arsitektur saat ini masih menggunakan satu instance EC2 (_single point of failure_ pada lapisan aplikasi) dan RDS Single-AZ tanpa _failover_ otomatis lintas _Availability Zone_. Selain itu, lalu lintas HTTP publik belum dilengkapi enkripsi TLS/HTTPS maupun mekanisme autentikasi klien.

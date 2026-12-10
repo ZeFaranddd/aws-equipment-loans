@@ -1,89 +1,73 @@
-<mxfile host="app.diagrams.net" agent="Claude">
-  <diagram id="equipment-loans-track-b" name="Architecture - Track B Containers">
-    <mxGraphModel dx="2756" dy="888" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+<mxfile host="app.diagrams.net" agent="Claude" version="24.0.0">
+  <diagram id="equipment-loans-asbuilt" name="As-Built - Track A EC2 + RDS">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="qCrNGzVFdieBdIfUBidE-61" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontSize=18;fontColor=#000000;spacingLeft=2;" value="&lt;b&gt;Arsitektur Cloud VM: Equipment Loans API (Track A)&lt;/b&gt;&lt;br&gt;EC2 + RDS MySQL | AWS Academy Sandbox | Region us-east-1" vertex="1">
-          <mxGeometry height="60" width="1700" x="1290" y="870.0020289855074" as="geometry" />
+
+        <mxCell id="title" value="&lt;b&gt;As-Built Architecture: Equipment Loans API&lt;/b&gt;&lt;br&gt;Track A: EC2 + RDS MySQL | AWS Academy Sandbox | Region us-east-1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="1070" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-62" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;" value="&lt;b&gt;User / Client&lt;/b&gt;&lt;br&gt;Browser, curl, Postman&lt;br&gt;(juga laptop admin)" vertex="1">
-          <mxGeometry height="130" width="170" x="1320" y="1148.0020289855074" as="geometry" />
+
+        <mxCell id="client" value="&lt;b&gt;User / Client&lt;/b&gt;&lt;br&gt;PowerShell, curl, Browser" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="300" width="140" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-63" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;" value="&lt;b&gt;GitHub&lt;/b&gt;&lt;br&gt;ZeFaranddd/&lt;br&gt;aws-equipment-loans" vertex="1">
-          <mxGeometry height="90" width="170" x="1320" y="1408.0020289855074" as="geometry" />
+
+        <mxCell id="dev" value="&lt;b&gt;Developer&lt;/b&gt;&lt;br&gt;GitHub repo&lt;br&gt;aws-equipment-loans" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="500" width="140" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-64" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#232F3E;strokeWidth=2;fontColor=#000000;fontSize=13;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;" value="&lt;b&gt;AWS Cloud&lt;/b&gt; | Region us-east-1 (N. Virginia) | AWS Academy Sandbox" vertex="1">
-          <mxGeometry height="800" width="1400" x="1560" y="948.0020289855074" as="geometry" />
+
+        <mxCell id="cloud" value="&lt;b&gt;AWS Cloud&lt;/b&gt; | Region us-east-1 (N. Virginia) | AWS Academy Sandbox" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#232F3E;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=12;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="200" y="80" width="890" height="560" as="geometry" />
         </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-65" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#248814;strokeWidth=2;fontColor=#000000;fontSize=13;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;dashed=1;dashPattern=8 4;" value="&lt;b&gt;Default VPC&lt;/b&gt; | 172.31.0.0/16" vertex="1">
-          <mxGeometry height="700" width="1320" x="1600" y="1008.0020289855074" as="geometry" />
+
+        <mxCell id="vpc" value="&lt;b&gt;Default VPC&lt;/b&gt; | Subnet default" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#248814;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=12;fontColor=#248814;" vertex="1" parent="1">
+          <mxGeometry x="230" y="150" width="830" height="470" as="geometry" />
         </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-66" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#248814;strokeWidth=2;fontColor=#000000;fontSize=13;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;dashed=1;dashPattern=2 4;" value="&lt;b&gt;Public subnet&lt;/b&gt; | Availability Zone a (auto-assign public IP)" vertex="1">
-          <mxGeometry height="620" width="600" x="1625" y="1058.0020289855074" as="geometry" />
+
+        <mxCell id="websg" value="&lt;b&gt;web-sg&lt;/b&gt;: SSH 22 (My IP), TCP 8000 (Anywhere)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#DD344C;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=11;fontColor=#DD344C;" vertex="1" parent="1">
+          <mxGeometry x="260" y="185" width="370" height="400" as="geometry" />
         </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-67" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#DD344C;strokeWidth=2;fontColor=#000000;fontSize=12;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;dashed=1;dashPattern=8 3 2 3;" value="&lt;b&gt;Security Group web-sg&lt;/b&gt;: SSH 22 (hanya IP saya), TCP 8000 (Anywhere, untuk uji)" vertex="1">
-          <mxGeometry height="405" width="570" x="1640" y="1103.0020289855074" as="geometry" />
+
+        <mxCell id="ec2" value="&lt;b&gt;EC2 Instance (equipment-api-ec2)&lt;/b&gt;&lt;br&gt;Amazon Linux 2023, t3.micro" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEBD7;strokeColor=#ED7100;verticalAlign=top;align=center;spacingTop=4;fontSize=12;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="280" y="225" width="330" height="340" as="geometry" />
         </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-68" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF4E5;strokeColor=#D86613;strokeWidth=3;fontColor=#000000;fontSize=13;align=center;verticalAlign=top;" value="&lt;b&gt;EC2: equipment-api-vm&lt;/b&gt;&lt;br&gt;t3.micro | Amazon Linux 2023 | EBS gp2 8 GB" vertex="1">
-          <mxGeometry height="310" width="520" x="1665" y="1168.0020289855074" as="geometry" />
+
+        <mxCell id="svc" value="&lt;b&gt;systemd: equipment-api.service&lt;/b&gt;&lt;br&gt;Gunicorn + Flask + PyMySQL, port 8000&lt;br&gt;Restart=always" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E73B8;strokeColor=#1B4F8A;fontColor=#FFFFFF;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="310" y="300" width="270" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-69" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;" value="&lt;b&gt;Aplikasi Flask + gunicorn :8000&lt;/b&gt;&lt;br&gt;service systemd: equipment-api&lt;br&gt;POST/GET/PUT/DELETE /equipment, GET /health&lt;br&gt;koneksi DB lewat PyMySQL" vertex="1">
-          <mxGeometry height="130" width="470" x="1690" y="1243.0020289855074" as="geometry" />
+
+        <mxCell id="env" value="Konfigurasi: /etc/equipment-api.env (chmod 600), tidak ada secret di Git.&lt;br&gt;Deploy: deploy/ec2-setup.sh" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#ED7100;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="310" y="440" width="270" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-70" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontColor=#000000;spacingLeft=2;" value="Kredensial DB di /etc/equipment-api.env&lt;br&gt;(chmod 600, tidak masuk Git)" vertex="1">
-          <mxGeometry height="80" width="470" x="1690" y="1388.0020289855074" as="geometry" />
+
+        <mxCell id="dbsg" value="&lt;b&gt;db-sg&lt;/b&gt;: MySQL 3306 dari web-sg saja" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#DD344C;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=11;fontColor=#DD344C;" vertex="1" parent="1">
+          <mxGeometry x="700" y="185" width="340" height="250" as="geometry" />
         </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-71" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDECEA;strokeColor=#DD344C;strokeWidth=2;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;" value="&lt;b&gt;IAM Instance Profile: LabInstanceProfile&lt;/b&gt;&lt;br&gt;(berisi LabRole) untuk akses Session Manager; tanpa access key di kode" vertex="1">
-          <mxGeometry height="90" width="520" x="1665" y="1548.0020289855074" as="geometry" />
+
+        <mxCell id="rds" value="&lt;b&gt;Amazon RDS MySQL&lt;/b&gt;&lt;br&gt;equipment-db | MySQL 8.4 | db.t3.micro | Single-AZ&lt;br&gt;Database: equipmentdb (tabel equipment)&lt;br&gt;Publicly accessible: No" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E73B8;strokeColor=#1B4F8A;fontColor=#FFFFFF;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="285" width="300" height="130" as="geometry" />
         </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-72" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#248814;strokeWidth=2;fontColor=#000000;fontSize=13;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;dashed=1;dashPattern=2 4;" value="&lt;b&gt;Subnet group DB&lt;/b&gt; | subnet di minimal 2 AZ" vertex="1">
-          <mxGeometry height="620" width="540" x="2365" y="1058.0020289855074" as="geometry" />
+
+        <mxCell id="tests" value="&lt;b&gt;Titik uji (docs/TESTING.md)&lt;/b&gt;&lt;br&gt;P1/P2: restart/reboot, data tetap di RDS&lt;br&gt;S1: RDS tidak public, 3306 tertutup dari luar&lt;br&gt;R1: kill proses, systemd restart otomatis&lt;br&gt;R2: aturan 3306 di db-sg dihapus, API error terkendali, lalu pulih&lt;br&gt;R3: mysqldump backup dan restore" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="700" y="455" width="340" height="125" as="geometry" />
         </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-73" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DD344C;strokeWidth=2;fontColor=#000000;fontSize=12;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;dashed=1;dashPattern=8 3 2 3;" value="&lt;b&gt;Security Group db-sg&lt;/b&gt;: MySQL 3306 hanya dari web-sg" vertex="1">
-          <mxGeometry height="405" width="510" x="2380" y="1103.0020289855074" as="geometry" />
+
+        <mxCell id="e1" value="1. HTTP :8000" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeWidth=2;fontSize=11;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="client" target="svc">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-74" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEFB;strokeColor=#3B48CC;strokeWidth=3;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;" value="&lt;b&gt;Amazon RDS for MySQL&lt;/b&gt;&lt;br&gt;db.t3.micro | MySQL 8.4 | gp2 20 GB | Single-AZ&lt;br&gt;Publicly accessible: &lt;b&gt;No&lt;/b&gt;&lt;br&gt;Database: equipmentdb | tabel: equipment" vertex="1">
-          <mxGeometry height="270" width="460" x="2405" y="1188.0020289855074" as="geometry" />
+        <mxCell id="e3" value="3. JSON response" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeWidth=2;dashed=1;fontSize=11;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="svc" target="client">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-75" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontColor=#000000;spacingLeft=2;" value="RDS hanya bisa dicapai dari dalam VPC.&lt;br&gt;Tanpa NAT Gateway, Load Balancer, atau Multi-AZ&lt;br&gt;(dibatasi Sandbox dan hemat biaya)." vertex="1">
-          <mxGeometry height="100" width="500" x="2385" y="1548.0020289855074" as="geometry" />
+        <mxCell id="e2" value="2. SQL :3306" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;startArrow=block;strokeWidth=2;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="svc" target="rds">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-78" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#000000;fontSize=12;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="A. SSH :22">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1490" y="1183.0020289855074" as="sourcePoint" />
-            <mxPoint x="1665" y="1183.0020289855074" as="targetPoint" />
-          </mxGeometry>
+        <mxCell id="e4" value="4. git clone + SSH 22 (deploy)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeWidth=2;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.953;entryDx=0;entryDy=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="dev" target="ec2">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-79" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#000000;fontSize=12;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1. HTTP :8000">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1490" y="1213.0020289855074" as="sourcePoint" />
-            <mxPoint x="1665" y="1213.0020289855074" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-80" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeWidth=2;dashed=1;strokeColor=#000000;fontSize=12;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="3. Respons JSON">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1665" y="1253.0020289855074" as="sourcePoint" />
-            <mxPoint x="1490" y="1253.0020289855074" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-81" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#000000;fontSize=12;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="B. git clone (HTTPS :443)">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1490" y="1453.0020289855074" as="sourcePoint" />
-            <mxPoint x="1665" y="1453.0020289855074" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-82" edge="1" parent="1" style="endArrow=block;endFill=1;startArrow=block;startFill=1;html=1;strokeWidth=2;strokeColor=#000000;fontSize=12;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="2. SQL :3306">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="2160" y="1308.0020289855074" as="sourcePoint" />
-            <mxPoint x="2405" y="1308.0020289855074" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="qCrNGzVFdieBdIfUBidE-83" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeWidth=2;dashed=1;strokeColor=#000000;fontSize=12;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="attach">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1925" y="1548.0020289855074" as="sourcePoint" />
-            <mxPoint x="1925" y="1478.0020289855074" as="targetPoint" />
-          </mxGeometry>
+
+        <mxCell id="legend" value="&lt;b&gt;Alur request:&lt;/b&gt; (1) client kirim HTTP ke Public IP EC2 port 8000, (2) service Gunicorn/Flask query ke RDS lewat jaringan privat VPC, (3) respons JSON kembali ke client. &lt;b&gt;Deploy:&lt;/b&gt; (4) kode diambil dari GitHub dan dipasang dengan ec2-setup.sh.&lt;br&gt;Garis putus-putus merah = Security Group. Layanan: EC2, RDS, VPC + Security Group. Nama: Farand Hafiz | NIM: 24/540618/TK/60027 | Cloud Computing AWS Week 14" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="655" width="1070" height="55" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

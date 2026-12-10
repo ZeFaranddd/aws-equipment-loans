@@ -1,0 +1,16 @@
+== DB TERPUTUS
+13:37:20
+{"db":"unreachable","detail":"OperationalError","status":"error"}
+ HTTP 503
+<!doctype html>
+<html lang=en>
+<title>500 Internal Server Error</title>
+<h1>Internal Server Error</h1>
+<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>
+ HTTP 500
+== DB DIPULIHKAN
+13:41:17
+{"db":"connected","service":"equipment-api","status":"ok"}
+ HTTP 200
+[{"borrower":"","category":"Elektronik","created_at":"2026-12-10T13:18:53+00:00","id":"574ce273-b727-4c07-a851-8a894fd0cfbb","name":"Proyektor Persist","status":"available"}]
+ HTTP 200

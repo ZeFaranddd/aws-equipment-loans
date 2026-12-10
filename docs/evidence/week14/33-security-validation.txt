@@ -1,0 +1,9 @@
+== TANPA NAME
+{"error":"name is required"}
+ HTTP 400
+== JSON RUSAK
+{"error":"name is required"}
+ HTTP 400
+== ID TIDAK ADA
+{"error":"not found"}
+ HTTP 404
